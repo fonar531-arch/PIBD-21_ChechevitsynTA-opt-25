@@ -28,18 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProductListForm));
             button_delete = new Button();
             button_update = new Button();
             button_add = new Button();
             toolStrip1 = new ToolStrip();
-            panel1 = new Panel();
             dgvProducts = new DataGridView();
+            toolStripButton1 = new ToolStripButton();
+            toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvProducts).BeginInit();
             SuspendLayout();
             // 
             // button_delete
             // 
-            button_delete.Location = new Point(29, 179);
+            button_delete.Location = new Point(676, 121);
             button_delete.Name = "button_delete";
             button_delete.Size = new Size(112, 34);
             button_delete.TabIndex = 11;
@@ -49,7 +51,7 @@
             // 
             // button_update
             // 
-            button_update.Location = new Point(29, 139);
+            button_update.Location = new Point(676, 81);
             button_update.Name = "button_update";
             button_update.Size = new Size(112, 34);
             button_update.TabIndex = 10;
@@ -59,7 +61,7 @@
             // 
             // button_add
             // 
-            button_add.Location = new Point(29, 99);
+            button_add.Location = new Point(676, 41);
             button_add.Name = "button_add";
             button_add.Size = new Size(112, 34);
             button_add.TabIndex = 9;
@@ -70,31 +72,33 @@
             // toolStrip1
             // 
             toolStrip1.ImageScalingSize = new Size(24, 24);
+            toolStrip1.Items.AddRange(new ToolStripItem[] { toolStripButton1 });
             toolStrip1.Location = new Point(0, 0);
             toolStrip1.Name = "toolStrip1";
-            toolStrip1.Size = new Size(800, 38);
+            toolStrip1.Size = new Size(800, 33);
             toolStrip1.TabIndex = 8;
             toolStrip1.Text = "toolStrip1";
-            // 
-            // panel1
-            // 
-            panel1.Location = new Point(140, 85);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(300, 150);
-            panel1.TabIndex = 7;
             // 
             // dgvProducts
             // 
             dgvProducts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvProducts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvProducts.Dock = DockStyle.Fill;
             dgvProducts.Location = new Point(0, 0);
             dgvProducts.Name = "dgvProducts";
             dgvProducts.ReadOnly = true;
             dgvProducts.RowHeadersWidth = 62;
             dgvProducts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvProducts.Size = new Size(800, 450);
+            dgvProducts.Size = new Size(642, 450);
             dgvProducts.TabIndex = 6;
+            // 
+            // toolStripButton1
+            // 
+            toolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
+            toolStripButton1.ImageTransparentColor = Color.Magenta;
+            toolStripButton1.Name = "toolStripButton1";
+            toolStripButton1.Size = new Size(34, 28);
+            toolStripButton1.Text = "toolStripButton1";
             // 
             // ProductListForm
             // 
@@ -105,11 +109,12 @@
             Controls.Add(button_update);
             Controls.Add(button_add);
             Controls.Add(toolStrip1);
-            Controls.Add(panel1);
             Controls.Add(dgvProducts);
             Name = "ProductListForm";
             Text = "Список продуктов";
             Load += ProductListForm_Load;
+            toolStrip1.ResumeLayout(false);
+            toolStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvProducts).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -121,7 +126,7 @@
         private Button button_update;
         private Button button_add;
         private ToolStrip toolStrip1;
-        private Panel panel1;
         private DataGridView dgvProducts;
+        private ToolStripButton toolStripButton1;
     }
 }
