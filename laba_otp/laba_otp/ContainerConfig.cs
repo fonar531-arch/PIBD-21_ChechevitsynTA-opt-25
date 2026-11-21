@@ -17,6 +17,8 @@ public static class ContainerConfig
             _container.RegisterType<IProductBatchRepository, ProductBatchRepositoryStub>(new SingletonLifetimeManager());
             _container.RegisterType<ISaleRepository, SaleRepositoryStub>(new SingletonLifetimeManager());
             _container.RegisterType<IReplenishmentRequestRepository, ReplenishmentRequestRepositoryStub>(new SingletonLifetimeManager());
+            _container.RegisterType<ISaleItemRepository, SaleItemRepositoryStub>(new SingletonLifetimeManager());
+
 
             _container.RegisterType<MainForm>();
             _container.RegisterType<CategoryListForm>();

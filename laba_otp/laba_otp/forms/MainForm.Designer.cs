@@ -37,16 +37,17 @@
             партииТоваровToolStripMenuItem = new ToolStripMenuItem();
             продажиToolStripMenuItem = new ToolStripMenuItem();
             заявкиНаПополнениеToolStripMenuItem = new ToolStripMenuItem();
+            отчетыToolStripMenuItem = new ToolStripMenuItem();
             menuStrip2.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip2
             // 
             menuStrip2.ImageScalingSize = new Size(24, 24);
-            menuStrip2.Items.AddRange(new ToolStripItem[] { fToolStripMenuItem, sdfToolStripMenuItem });
+            menuStrip2.Items.AddRange(new ToolStripItem[] { fToolStripMenuItem, sdfToolStripMenuItem, отчетыToolStripMenuItem });
             menuStrip2.Location = new Point(0, 0);
             menuStrip2.Name = "menuStrip2";
-            menuStrip2.Size = new Size(1394, 36);
+            menuStrip2.Size = new Size(1394, 33);
             menuStrip2.TabIndex = 1;
             menuStrip2.Text = "menuStrip2";
             // 
@@ -54,7 +55,7 @@
             // 
             fToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { fdsToolStripMenuItem, fdsToolStripMenuItem1, fdsToolStripMenuItem2 });
             fToolStripMenuItem.Name = "fToolStripMenuItem";
-            fToolStripMenuItem.Size = new Size(139, 30);
+            fToolStripMenuItem.Size = new Size(139, 29);
             fToolStripMenuItem.Text = "Справочники";
             // 
             // fdsToolStripMenuItem
@@ -82,7 +83,7 @@
             // 
             sdfToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { партииТоваровToolStripMenuItem, продажиToolStripMenuItem, заявкиНаПополнениеToolStripMenuItem });
             sdfToolStripMenuItem.Name = "sdfToolStripMenuItem";
-            sdfToolStripMenuItem.Size = new Size(112, 30);
+            sdfToolStripMenuItem.Size = new Size(112, 29);
             sdfToolStripMenuItem.Text = "Операции";
             // 
             // партииТоваровToolStripMenuItem
@@ -105,6 +106,12 @@
             заявкиНаПополнениеToolStripMenuItem.Size = new Size(299, 34);
             заявкиНаПополнениеToolStripMenuItem.Text = "Заявки на пополнение";
             заявкиНаПополнениеToolStripMenuItem.Click += заявкиНаПополнениеToolStripMenuItem_Click;
+            // 
+            // отчетыToolStripMenuItem
+            // 
+            отчетыToolStripMenuItem.Name = "отчетыToolStripMenuItem";
+            отчетыToolStripMenuItem.Size = new Size(88, 29);
+            отчетыToolStripMenuItem.Text = "Отчеты";
             // 
             // MainForm
             // 
@@ -130,5 +137,6 @@
         private ToolStripMenuItem партииТоваровToolStripMenuItem;
         private ToolStripMenuItem продажиToolStripMenuItem;
         private ToolStripMenuItem заявкиНаПополнениеToolStripMenuItem;
+        private ToolStripMenuItem отчетыToolStripMenuItem;
     }
 }

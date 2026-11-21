@@ -60,15 +60,42 @@ namespace otp_lab_25
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(txtName.Text))
+                    throw new ArgumentException("Введите наименование товара.");
+
+                if (cmbCategory.SelectedValue == null)
+                    throw new ArgumentException("Выберите категорию.");
+
+                if (cmbType.SelectedItem == null)
+                    throw new ArgumentException("Выберите тип товара.");
+
+                if (clbStorage.CheckedItems.Count == 0)
+                    throw new ArgumentException("Отметьте хотя бы одно условие хранения.");
+
+                if (numPrice.Value <= 0)
+                    throw new ArgumentException("Цена должна быть больше нуля.");
+
+                if (numStockNorm.Value <= 0)
+                    throw new ArgumentException("Норма запаса должна быть больше нуля.");
+
                 StorageConditions selectedConditions = StorageConditions.None;
                 foreach (var item in clbStorage.CheckedItems)
                 {
-                    selectedConditions |= (StorageConditions)item;
+                    if (item is StorageConditions cond)
+                        selectedConditions |= cond;
+                    else
+                        throw new ArgumentException(
+                            $"Некорректный элемент в списке условий хранения: '{item}'.");
                 }
 
-                string name = txtName.Text;
-                int categoryId = (int)cmbCategory.SelectedValue;
-                ProductType type = (ProductType)cmbType.SelectedItem;
+                string name = txtName.Text.Trim();
+                int categoryId = Convert.ToInt32(cmbCategory.SelectedValue);
+
+
+                ProductType type = cmbType.SelectedItem is ProductType pt
+                    ? pt
+                    : throw new ArgumentException("Не удалось определить тип товара.");
+
                 decimal price = numPrice.Value;
                 int stockNorm = (int)numStockNorm.Value;
 
@@ -88,7 +115,8 @@ namespace otp_lab_25
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Ошибка валидации",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }
