@@ -10,15 +10,18 @@ namespace otp_lab_25
 {
     public class Product
     {
-        public int Id { get; private set; }
-        public string Name { get; private set; }
-        public int CategoryId { get; private set; }
-        public ProductType Type { get; private set; }
-        public decimal Price { get; private set; }
-        public int StockNorm { get; private set; }
-        public StorageConditions StorageConditions { get; private set; }
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public int CategoryId { get; set; }
+        public ProductType Type { get; set; }
+        public decimal Price { get;      set; }
+        public int StockNorm { get;  set; }
+        public StorageConditions StorageConditions { get;  set; }
 
-        private Product() { }
+        protected Product() { }
+        public Category Category { get; set; }
+        public ICollection<ProductBatch> Batches { get; internal set; } = new List<ProductBatch>();
+        public ICollection<ReplenishmentRequest> Requests { get; internal set; } = new List<ReplenishmentRequest>();
 
         public static Product Create(
             string name,

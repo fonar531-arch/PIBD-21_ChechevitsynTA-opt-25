@@ -8,13 +8,16 @@ namespace otp_lab_25
 {
     public class SaleItem
     {
-        public int Id { get; private set; }
-        public int SaleId { get; private set; }
-        public int ProductBatchId { get; private set; }
-        public int Quantity { get; private set; }
-        public decimal UnitPrice { get; private set; }
+        public int Id { get;  set; }
+        public int SaleId { get;  set; }
+        public int ProductBatchId { get;  set; }
+        public int Quantity { get;  set; }
+        public decimal UnitPrice { get;  set; }
 
-        private SaleItem() { }
+        protected SaleItem() { }
+
+        public Sale Sale { get; internal set; }
+        public ProductBatch ProductBatch { get; internal set; }
 
         public static SaleItem Create(
             int saleId,

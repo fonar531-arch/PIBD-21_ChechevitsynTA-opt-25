@@ -8,14 +8,13 @@ namespace otp_lab_25
 {
     public class Sale
     {
-        public int Id { get; private set; }
-        public DateTime SaleDate { get; private set; }
+
+        public int Id { get;  set; }
+        public DateTime SaleDate { get;  set; }
 
 
-        private readonly List<SaleItem> _items = new List<SaleItem>();
-        public IReadOnlyCollection<SaleItem> Items => _items.AsReadOnly();
-
-        private Sale() { }
+        public ICollection<SaleItem> Items { get; internal set; } = new List<SaleItem>();
+        protected Sale() { }
 
         public static Sale Create(DateTime saleDate)
         {
@@ -27,11 +26,11 @@ namespace otp_lab_25
         public void AddItem(int saleId, int productBatchId, int quantity, decimal price)
         {
             var item = SaleItem.Create(saleId, productBatchId, quantity, price);
-            _items.Add(item);
+            Items.Add(item);
         }
         public decimal GetTotalAmount()
         {
-            return _items.Sum(item => item.GetTotal());
+            return Items.Sum(item => item.GetTotal());
         }
     }
 }

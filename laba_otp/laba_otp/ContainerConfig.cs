@@ -1,5 +1,10 @@
-﻿using otp_lab_25;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using otp_lab_25;
+using Serilog;
+
 using Unity;
+using Unity.Injection;
 using Unity.Lifetime;
 
 public static class ContainerConfig
@@ -8,26 +13,44 @@ public static class ContainerConfig
 
     public static IUnityContainer GetContainer()
     {
-        if (_container == null)
-        {
-            _container = new UnityContainer();
-            _container.RegisterType<ICategoryRepository, CategoryRepositoryStub>(new SingletonLifetimeManager());
-            _container.RegisterType<ISupplierRepository, SupplierRepositoryStub>(new SingletonLifetimeManager());
-            _container.RegisterType<IProductRepository, ProductRepositoryStub>(new SingletonLifetimeManager());
-            _container.RegisterType<IProductBatchRepository, ProductBatchRepositoryStub>(new SingletonLifetimeManager());
-            _container.RegisterType<ISaleRepository, SaleRepositoryStub>(new SingletonLifetimeManager());
-            _container.RegisterType<IReplenishmentRequestRepository, ReplenishmentRequestRepositoryStub>(new SingletonLifetimeManager());
-            _container.RegisterType<ISaleItemRepository, SaleItemRepositoryStub>(new SingletonLifetimeManager());
+        if (_container != null) return _container;
 
+        _container = new UnityContainer();
 
-            _container.RegisterType<MainForm>();
-            _container.RegisterType<CategoryListForm>();
-            _container.RegisterType<SupplierListForm>();
-            _container.RegisterType<ProductListForm>();
-            _container.RegisterType<ProductBatchForm>();
-            _container.RegisterType<ReplenishmentRequestForm>();
-            _container.RegisterType<SaleForm>();
-        }
+        // --- 1. DataContext ---
+        var optionsBuilder = new DbContextOptionsBuilder<DataContext>();
+        optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=otp_lab_25;Username=postgres;Password=ваш_пароль");
+
+        _container.RegisterType<DataContext>(
+            new TransientLifetimeManager(),
+            new InjectionFactory(_ => new DataContext(optionsBuilder.Options)));
+
+        // --- 2. Логгер (Serilog -> Microsoft.Extensions.Logging) ---
+        Log.Logger = new LoggerConfiguration()
+            .WriteTo.File("Logs/log-.txt", rollingInterval: RollingInterval.Day)
+            .CreateLogger();
+
+        var loggerFactory = LoggerFactory.Create(b => b.AddSerilog(Log.Logger, false));
+        _container.RegisterInstance<ILoggerFactory>(loggerFactory);
+        _container.RegisterType(typeof(ILogger<>), typeof(Logger<>), new TransientLifetimeManager());
+
+        // --- 3. Репозитории (реальные, Transient) ---
+        _container.RegisterType<ICategoryRepository, CategoryRepositoryStub>(new TransientLifetimeManager());
+        _container.RegisterType<ISupplierRepository, SupplierRepositoryStub>(new TransientLifetimeManager());
+        _container.RegisterType<IProductRepository, ProductRepositoryStub>(new TransientLifetimeManager());
+        _container.RegisterType<IProductBatchRepository, ProductBatchRepositoryStub>(new TransientLifetimeManager());
+        _container.RegisterType<ISaleRepository, SaleRepositoryStub>(new TransientLifetimeManager());
+        _container.RegisterType<IReplenishmentRequestRepository, ReplenishmentRequestRepositoryStub>(new TransientLifetimeManager());
+        _container.RegisterType<ISaleItemRepository, SaleItemRepositoryStub>(new TransientLifetimeManager());
+        // --- 4. Формы ---
+        _container.RegisterType<MainForm>(new TransientLifetimeManager());
+        _container.RegisterType<CategoryListForm>(new TransientLifetimeManager());
+        _container.RegisterType<SupplierListForm>(new TransientLifetimeManager());
+        _container.RegisterType<ProductListForm>(new TransientLifetimeManager());
+        _container.RegisterType<ProductBatchForm>(new TransientLifetimeManager());
+        _container.RegisterType<ReplenishmentRequestForm>(new TransientLifetimeManager());
+        _container.RegisterType<SaleForm>(new TransientLifetimeManager());
+
         return _container;
     }
 }

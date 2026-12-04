@@ -8,11 +8,11 @@ namespace otp_lab_25
 {
     public class Category
     {
-        public int Id { get; private set; }
-        public string Name { get; private set; }
+        public int Id { get; set; }
+        public string Name { get; set; }
 
-        private Category() { }
-
+        protected Category() { }
+        public ICollection<Product> Products { get; internal set; } = new List<Product>();
         public static Category Create(string name)
         {
             if (string.IsNullOrWhiteSpace(name))

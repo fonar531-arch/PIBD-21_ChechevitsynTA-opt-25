@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Linq;
 using System.Windows;
-using System.Windows.Forms;
 
 namespace otp_lab_25
 {
@@ -34,7 +33,7 @@ namespace otp_lab_25
 
         private void button_add_Click(object sender, EventArgs e)
         {
-             using (var editForm = new CategoryEditForm(_categoryRepository))
+            using (var editForm = new CategoryEditForm(_categoryRepository))
             {
                 if (editForm.ShowDialog() == DialogResult.OK)
                 {

@@ -1,5 +1,8 @@
 using otp_lab_25;
 using Unity;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
+using Serilog;
 
 static class Program
 {
@@ -12,6 +15,7 @@ static class Program
 
             var container = ContainerConfig.GetContainer();
         Application.Run((MainForm)container.Resolve(typeof(MainForm)));
+
     }
     
 }

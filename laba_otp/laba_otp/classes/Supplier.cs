@@ -8,11 +8,12 @@ namespace otp_lab_25
 {
     public class Supplier
     {
-        public int Id { get; private set; }
-        public string Name { get; private set; }
+        public int Id { get;  set; }
+        public string Name { get;  set; }
 
-        private Supplier() { }
+        public Supplier() { }
 
+        public ICollection<ProductBatch> Batches { get; internal set; } = new List<ProductBatch>();
         public static Supplier Create(string name)
         {
             if (string.IsNullOrWhiteSpace(name))

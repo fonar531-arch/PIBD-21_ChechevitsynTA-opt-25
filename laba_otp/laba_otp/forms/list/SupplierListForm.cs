@@ -31,6 +31,8 @@ namespace otp_lab_25
                 dgvSuppliers.Columns["Id"].Visible = false;
             if (dgvSuppliers.Columns["Name"] != null)
                 dgvSuppliers.Columns["Name"].HeaderText = "Название поставщика";
+            if (dgvSuppliers.Columns["ContactInfo"] != null)
+                dgvSuppliers.Columns["ContactInfo"].HeaderText = "Контактная информация";
         }
 
         private void button_add_Click(object sender, EventArgs e)
@@ -46,7 +48,7 @@ namespace otp_lab_25
 
         private void button_update_Click(object sender, EventArgs e)
         {
-            if(dgvSuppliers.SelectedRows.Count == 0)
+            if (dgvSuppliers.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Выберите поставщика для редактирования.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -62,7 +64,7 @@ namespace otp_lab_25
                     }
                 }
             }
-            }
+        }
 
         private void button_delete_Click(object sender, EventArgs e)
         {

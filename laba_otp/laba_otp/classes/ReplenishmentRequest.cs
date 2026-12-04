@@ -8,13 +8,14 @@ namespace otp_lab_25
 {
     public class ReplenishmentRequest
     {
-        public int Id { get; private set; }
-        public int ProductId { get; private set; }
-        public DateTime RequestDate { get; private set; }
-        public int Quantity { get; private set; }
-        public RequestStatus Status { get; private set; }
+        public int Id { get; set; }
+        public int ProductId { get; set; }
+        public DateTime RequestDate { get; set; }
+        public int Quantity { get;  set; }
+        public RequestStatus Status { get; set; }
+        public Product Product { get; internal set; }
 
-        private ReplenishmentRequest() { }
+        protected ReplenishmentRequest() { }
 
         public static ReplenishmentRequest Create(
             int productId,

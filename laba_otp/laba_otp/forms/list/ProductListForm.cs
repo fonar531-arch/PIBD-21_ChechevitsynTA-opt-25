@@ -79,7 +79,7 @@ namespace otp_lab_25
             }
 
             var selectedId = (int)dgvProducts.SelectedRows[0].Cells["Id"].Value;
-            var selectedName = dgvProducts.SelectedRows[0].Cells["Имя"].Value?.ToString() ?? "";
+            var selectedName = dgvProducts.SelectedRows[0].Cells["Name"].Value?.ToString() ?? "";
 
             if (MessageBox.Show($"Удалить товар '{selectedName}'?", "Подтверждение",
                     MessageBoxButtons.YesNo) == DialogResult.Yes)

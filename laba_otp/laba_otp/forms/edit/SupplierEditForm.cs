@@ -19,7 +19,7 @@ namespace otp_lab_25
         {
             _supplierRepository = supplierRepository;
             InitializeComponent();
-            this.Text = "Добавление поставщика";
+            this.Text = "Редактирование поставщика";
 
         }
         public SupplierEditForm(ISupplierRepository supplierRepository, Supplier supplier) : this(supplierRepository)

@@ -8,15 +8,19 @@ namespace otp_lab_25
 {
     public class ProductBatch
     {
-        public int Id { get; private set; }
-        public int ProductId { get; private set; }
-        public int SupplierId { get; private set; }
-        public DateTime ReceiptDate { get; private set; }
-        public DateTime? ExpiryDate { get; private set; }
-        public int Quantity { get; private set; }
-        public decimal PurchasePrice { get; private set; }
+        public int Id { get;  set; }
+        public int ProductId { get;  set; }
+        public int SupplierId { get;  set; }
+        public DateTime ReceiptDate { get;  set; }
+        public DateTime? ExpiryDate { get;  set; }
+        public int Quantity { get;  set; }
+        public decimal PurchasePrice { get;  set; }
 
-        private ProductBatch() { }
+        protected ProductBatch() { }
+
+        public Product Product { get; internal set; }
+        public Supplier Supplier { get; internal set; }
+        public ICollection<SaleItem> SaleItems { get; internal set; } = new List<SaleItem>();
 
         public static ProductBatch Create(
             int productId,
