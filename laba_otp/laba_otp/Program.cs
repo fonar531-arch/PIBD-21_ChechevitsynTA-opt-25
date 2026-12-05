@@ -29,12 +29,11 @@ static class Program
         }
         catch (Exception ex)
         {
-            // Если приложение упало при старте, мы хотя бы увидим это в логе
             Log.Fatal(ex, "Приложение упало при запуске!");
         }
         finally
         {
-            Log.CloseAndFlush(); // Обязательно! Иначе последние логи могут не записаться
+            Log.CloseAndFlush();
         }
     }
 }

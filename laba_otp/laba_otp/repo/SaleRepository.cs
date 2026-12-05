@@ -71,7 +71,7 @@ namespace otp_lab_25
             using var tx = _ctx.Database.BeginTransaction();
             try
             {
-                _ctx.Sales.Remove(sale);   // SaleItem удалятся по Cascade
+                _ctx.Sales.Remove(sale);
                 _ctx.SaveChanges();
                 tx.Commit();
                 _log.LogInformation("Sale Id={Id} deleted with {Count} items",
