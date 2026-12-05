@@ -68,25 +68,24 @@ namespace otp_lab_25
 
         public void Delete(int id)
         {
-            _log.LogInformation("Delete Product: Id={Id}", id);
-
             var existing = _ctx.Products.Find(id);
-            if (existing == null)
-            {
-                _log.LogWarning("Product Id={Id} not found", id);
-                return;
-            }
+            if (existing == null) return;
+
+            if (_ctx.ProductBatches.Any(pb => pb.ProductId == id))
+                throw new InvalidOperationException("Нельзя удалить товар: на складе есть его партии.");
+
+            if (_ctx.ReplenishmentRequests.Any(r => r.ProductId == id))
+                throw new InvalidOperationException("Нельзя удалить товар: по нему есть заявки на пополнение.");
 
             try
             {
                 _ctx.Products.Remove(existing);
                 _ctx.SaveChanges();
-                _log.LogInformation("Product Id={Id} deleted", id);
             }
             catch (Exception ex)
             {
-                _log.LogError(ex, "Cannot delete Product Id={Id}: referenced by batches/requests", id);
-                throw new InvalidOperationException("Нельзя удалить товар: есть партии или заявки", ex);
+                _ctx.Entry(existing).State = EntityState.Unchanged;
+                throw new InvalidOperationException("Ошибка при удалении товара.", ex);
             }
         }
     }

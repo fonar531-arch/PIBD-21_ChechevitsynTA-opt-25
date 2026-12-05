@@ -68,10 +68,13 @@ namespace otp_lab_25
             _log.LogInformation("Delete Supplier: Id={Id}", id);
 
             var existing = _ctx.Suppliers.Find(id);
-            if (existing == null)
+            if (existing == null) return;
+
+            var hasBatches = _ctx.ProductBatches.Any(pb => pb.SupplierId == id);
+            if (hasBatches)
             {
-                _log.LogWarning("Supplier Id={Id} not found", id);
-                return;
+                _log.LogWarning("Cannot delete Supplier Id={Id}: has batches", id);
+                throw new InvalidOperationException("Нельзя удалить поставщика: от него есть поставки товаров.");
             }
 
             try
@@ -82,8 +85,9 @@ namespace otp_lab_25
             }
             catch (Exception ex)
             {
-                _log.LogError(ex, "Cannot delete Supplier Id={Id}: referenced by batches", id);
-                throw new InvalidOperationException("Нельзя удалить поставщика: у него есть партии", ex);
+                _ctx.Entry(existing).State = EntityState.Unchanged;
+                _log.LogError(ex, "Cannot delete Supplier Id={Id}", id);
+                throw new InvalidOperationException("Не удалось удалить поставщика из-за ошибки базы данных.", ex);
             }
         }
     }

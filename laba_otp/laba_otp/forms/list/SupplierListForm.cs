@@ -73,14 +73,33 @@ namespace otp_lab_25
                 MessageBox.Show("Выберите поставщика для удаления.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             var selectedSupplier = dgvSuppliers.SelectedRows[0].DataBoundItem as Supplier;
+
             if (selectedSupplier != null)
             {
-                var confirmResult = MessageBox.Show($"Вы уверены, что хотите удалить поставщика '{selectedSupplier.Name}'?", "Подтверждение удаления", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                var confirmResult = MessageBox.Show(
+                    $"Вы уверены, что хотите удалить поставщика '{selectedSupplier.Name}'?",
+                    "Подтверждение удаления",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
                 if (confirmResult == DialogResult.Yes)
                 {
-                    _supplierRepository.Delete(selectedSupplier.Id);
-                    RefreshGrid();
+                    try
+                    {
+                        _supplierRepository.Delete(selectedSupplier.Id);
+                        RefreshGrid();
+                    }
+                    catch (InvalidOperationException ex)
+                    {
+                        // Ловим наши кастомные ошибки из репозитория (например, "Нельзя удалить, есть партии")
+                        MessageBox.Show(ex.Message, "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Не удалось удалить поставщика: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
         }

@@ -77,9 +77,12 @@ namespace otp_lab_25
             }
             catch (Exception ex)
             {
+                _ctx.Entry(existing).State = EntityState.Unchanged;
+
                 _log.LogError(ex, "Cannot delete Category Id={Id}: referenced by products", id);
                 throw new InvalidOperationException("Нельзя удалить категорию: в ней есть товары", ex);
             }
         }
+      
     }
 }

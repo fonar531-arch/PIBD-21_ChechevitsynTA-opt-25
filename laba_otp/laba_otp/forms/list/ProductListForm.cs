@@ -82,12 +82,16 @@ namespace otp_lab_25
             var selectedName = dgvProducts.SelectedRows[0].Cells["Name"].Value?.ToString() ?? "";
 
             if (MessageBox.Show($"Удалить товар '{selectedName}'?", "Подтверждение",
-                    MessageBoxButtons.YesNo) == DialogResult.Yes)
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 try
                 {
                     _productRepository.Delete(selectedId);
                     RefreshGrid();
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message, "Невозможно удалить", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 catch (Exception ex)
                 {
