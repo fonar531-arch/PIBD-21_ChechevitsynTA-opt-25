@@ -20,8 +20,26 @@ namespace otp_lab_25
         {
             _container = container;
             InitializeComponent();
-        }
+            SetupReportsMenu();
 
+        }
+        private void SetupReportsMenu()
+        {
+            var reportsMenu = menuStrip2.Items.OfType<ToolStripMenuItem>()
+                .FirstOrDefault(m => m.DropDownItems.Count == 0);
+            if (reportsMenu == null) return;
+
+            var wordItem = new ToolStripMenuItem("Справочники (Word)");
+            wordItem.Click += (s, e) => _container.Resolve<ReportWordForm>().ShowDialog();
+
+            var excelItem = new ToolStripMenuItem("Операции по товару (Excel)");
+            excelItem.Click += (s, e) => _container.Resolve<ReportExcelForm>().ShowDialog();
+
+            var pdfItem = new ToolStripMenuItem("Диаграмма продаж (PDF)");
+            pdfItem.Click += (s, e) => _container.Resolve<ReportPdfForm>().ShowDialog();
+
+            reportsMenu.DropDownItems.AddRange(new ToolStripItem[] { wordItem, excelItem, pdfItem });
+        }
         private void fdsToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             _container.Resolve<SupplierListForm>().ShowDialog();
@@ -50,6 +68,11 @@ namespace otp_lab_25
         private void заявкиНаПополнениеToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _container.Resolve<ReplenishmentRequestForm>().ShowDialog();
+        }
+
+        private void отчетыToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -112,6 +112,7 @@
             отчетыToolStripMenuItem.Name = "отчетыToolStripMenuItem";
             отчетыToolStripMenuItem.Size = new Size(88, 29);
             отчетыToolStripMenuItem.Text = "Отчеты";
+            отчетыToolStripMenuItem.Click += отчетыToolStripMenuItem_Click;
             // 
             // MainForm
             // 
