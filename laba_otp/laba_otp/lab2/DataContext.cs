@@ -29,11 +29,7 @@ namespace otp_lab_25
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // Category (1) ---> (N) Products
-            modelBuilder.Entity<Product>()
-                .HasOne(p => p.Category)          // У Product есть одна Category
-                .WithMany(p => p.Products)        // У Category много Products
-                .HasForeignKey(p => p.CategoryId) // Внешний ключ в Product
-                .OnDelete(DeleteBehavior.Restrict); // Нельзя удалить категорию, если в ней есть товары
+            modelBuilder.Entity<Product>().HasOne(p => p.Category).WithMany(p => p.Products).HasForeignKey(p => p.CategoryId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<ProductBatch>().HasOne(p => p.Supplier).WithMany(p => p.Batches).HasForeignKey(p => p.SupplierId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<ProductBatch>().HasOne(p => p.Product).WithMany(p => p.Batches).HasForeignKey(p => p.ProductId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<ReplenishmentRequest>().HasOne(p => p.Product).WithMany(p => p.Requests).HasForeignKey(p => p.ProductId).OnDelete(DeleteBehavior.Restrict);
