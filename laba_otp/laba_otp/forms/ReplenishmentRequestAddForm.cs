@@ -30,8 +30,8 @@ namespace otp_lab_25
             }
 
             cmbProduct.DataSource = products;
-            cmbProduct.DisplayMember = "Name"; 
-            cmbProduct.ValueMember = "Id";    
+            cmbProduct.DisplayMember = "Name";
+            cmbProduct.ValueMember = "Id";
             dtpRequestDate.Value = DateTime.UtcNow;
         }
 
@@ -43,7 +43,7 @@ namespace otp_lab_25
                     throw new Exception("Необходимо выбрать товар из списка.");
 
                 int productId = (int)cmbProduct.SelectedValue;
-                DateTime requestDate = dtpRequestDate.Value;
+                DateTime requestDate = dtpRequestDate.Value.ToUniversalTime();
                 int quantity = (int)numQuantity.Value;
 
                 var request = ReplenishmentRequest.Create(
