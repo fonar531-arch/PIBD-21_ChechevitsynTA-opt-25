@@ -36,7 +36,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("SaleItem Id={Id} added", item.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to add SaleItem for SaleId={SaleId}", item.SaleId);
                 throw new InvalidOperationException(
@@ -61,7 +61,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("SaleItem Id={Id} deleted", id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to delete SaleItem Id={Id}", id);
                 throw new InvalidOperationException("Не удалось удалить позицию", ex);

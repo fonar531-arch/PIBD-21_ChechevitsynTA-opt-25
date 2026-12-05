@@ -34,7 +34,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("ReplenishmentRequest Id={Id} added", request.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to add ReplenishmentRequest for ProductId={ProductId}",
                     request.ProductId);
@@ -64,7 +64,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("ReplenishmentRequest Id={Id} updated", request.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to update ReplenishmentRequest Id={Id}", request.Id);
                 throw new InvalidOperationException("Не удалось обновить заявку", ex);
@@ -88,7 +88,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("ReplenishmentRequest Id={Id} deleted", id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to delete ReplenishmentRequest Id={Id}", id);
                 throw new InvalidOperationException("Не удалось удалить заявку", ex);

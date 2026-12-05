@@ -30,13 +30,25 @@ namespace otp_lab_25
             using var tx = _ctx.Database.BeginTransaction();
             try
             {
+                foreach (var item in sale.Items)
+                {
+                    var batch = _ctx.ProductBatches.Find(item.ProductBatchId);
+
+                    if (batch == null)
+                        throw new InvalidOperationException($"Партия с ID {item.ProductBatchId} не найдена в базе.");
+
+                    if (batch.Quantity < item.Quantity)
+                        throw new InvalidOperationException($"Недостаточно товара в партии {batch.Id}. В наличии: {batch.Quantity}.");
+
+                    batch.Quantity -= item.Quantity;
+                }
                 _ctx.Sales.Add(sale); 
                 _ctx.SaveChanges();
                 tx.Commit();
                 _log.LogInformation("Sale Id={Id} created with {Count} items",
                     sale.Id, sale.Items?.Count ?? 0);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 tx.Rollback();
                 _log.LogError(ex, "Failed to create Sale {Id}", sale.Id);
@@ -65,7 +77,7 @@ namespace otp_lab_25
                 _log.LogInformation("Sale Id={Id} deleted with {Count} items",
                     id, sale.Items.Count);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 tx.Rollback();
                 _log.LogError(ex, "Failed to delete Sale Id={Id}", id);

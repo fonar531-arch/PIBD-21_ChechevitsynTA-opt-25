@@ -1,10 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace otp_lab_25
 {
     public class DataContext : DbContext
     {
-        // DbSet<T> сообщает EF Core, что эта сущность должна быть таблицей в БД
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<ProductBatch> ProductBatches { get; set; }
@@ -13,22 +13,20 @@ namespace otp_lab_25
         public DbSet<SaleItem> SaleItems { get; set; }
         public DbSet<ReplenishmentRequest> ReplenishmentRequests { get; set; }
 
-        // Конструктор для DI (см. Шаг 5)
         public DataContext(DbContextOptions<DataContext> options) : base(options) { }
 
-        // Конструктор без параметров — для миграций или ручного создания
         public DataContext() { }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
             {
                 optionsBuilder.UseNpgsql(
-                    "Host=localhost;Port=5432;Database=otp_lab_25;Username=postgres;Password=postgres");
-            }
+"Host = 127.0.0.1; Port = 5432; Database = otp_lab_25; Username = postgres; Password = postgres");
+                    }
+        
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Category (1) ---> (N) Products
             modelBuilder.Entity<Product>().HasOne(p => p.Category).WithMany(p => p.Products).HasForeignKey(p => p.CategoryId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<ProductBatch>().HasOne(p => p.Supplier).WithMany(p => p.Batches).HasForeignKey(p => p.SupplierId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<ProductBatch>().HasOne(p => p.Product).WithMany(p => p.Batches).HasForeignKey(p => p.ProductId).OnDelete(DeleteBehavior.Restrict);

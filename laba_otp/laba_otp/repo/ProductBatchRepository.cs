@@ -25,11 +25,18 @@ namespace otp_lab_25
 
             try
             {
+                MessageBox.Show("1");
+
                 _ctx.ProductBatches.Add(pb);
+                MessageBox.Show("2");
                 _ctx.SaveChanges();
+                MessageBox.Show("3");
+
                 _log.LogInformation("ProductBatch Id={Id} added", pb.Id);
+                MessageBox.Show("4");
+
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to add ProductBatch for ProductId={ProductId}", pb.ProductId);
                 throw new InvalidOperationException("Не удалось добавить партию (проверьте товар и поставщика)", ex);
@@ -56,7 +63,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("ProductBatch Id={Id} updated", pb.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to update ProductBatch Id={Id}", pb.Id);
                 throw new InvalidOperationException("Не удалось обновить партию", ex);
@@ -91,7 +98,7 @@ namespace otp_lab_25
                 _log.LogInformation("Batch Id={Id} deleted", id);
 
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Cannot delete batch Id={Id}: referenced by sale items", id);
                 throw new InvalidOperationException("Нельзя удалить партию: она уже использована в продажах", ex);

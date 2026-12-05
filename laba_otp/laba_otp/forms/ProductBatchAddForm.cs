@@ -46,8 +46,8 @@ namespace otp_lab_25
                 var batch = ProductBatch.Create(
                     (int)cmbProduct.SelectedValue,
                     (int)cmbSupplier.SelectedValue,
-                    dtpReceiptDate.Value,
-                    chkHasExpiry.Checked ? dtpExpiryDate.Value : (DateTime?)null,
+                    dtpReceiptDate.Value.ToUniversalTime(),
+                    chkHasExpiry.Checked ? dtpExpiryDate.Value.ToUniversalTime() : (DateTime?)null,
                     (int)numQuantity.Value,
                     numPrice.Value
                 );

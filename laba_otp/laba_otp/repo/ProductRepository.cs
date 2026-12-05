@@ -32,7 +32,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("Product Id={Id} added", product.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to add Product {Name}", product.Name);
                 throw new InvalidOperationException("Не удалось добавить товар (проверьте категорию)", ex);
@@ -59,7 +59,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("Product Id={Id} updated", product.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to update Product Id={Id}", product.Id);
                 throw new InvalidOperationException("Не удалось обновить товар", ex);
@@ -83,7 +83,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("Product Id={Id} deleted", id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Cannot delete Product Id={Id}: referenced by batches/requests", id);
                 throw new InvalidOperationException("Нельзя удалить товар: есть партии или заявки", ex);

@@ -20,14 +20,11 @@ namespace otp_lab_25
         public ProductBatch ProductBatch { get; internal set; }
 
         public static SaleItem Create(
-            int saleId,
             int productBatchId,
             int quantity,
             decimal unitPrice)
         {
-            if (saleId == 0)
-                throw new ArgumentOutOfRangeException(nameof(saleId), "Идентификатор продажи должен быть больше нуля.");
-
+            
             if (productBatchId <= 0)
                 throw new ArgumentOutOfRangeException(nameof(productBatchId), "Идентификатор партии товара должен быть больше нуля.");
 
@@ -39,7 +36,7 @@ namespace otp_lab_25
 
             return new SaleItem
             {
-                SaleId = saleId,
+
                 ProductBatchId = productBatchId,
                 Quantity = quantity,
                 UnitPrice = unitPrice

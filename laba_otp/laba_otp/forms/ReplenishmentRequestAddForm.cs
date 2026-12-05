@@ -32,7 +32,7 @@ namespace otp_lab_25
             cmbProduct.DataSource = products;
             cmbProduct.DisplayMember = "Name"; 
             cmbProduct.ValueMember = "Id";    
-            dtpRequestDate.Value = DateTime.Now;
+            dtpRequestDate.Value = DateTime.UtcNow;
         }
 
         private void button_save_Click(object sender, EventArgs e)

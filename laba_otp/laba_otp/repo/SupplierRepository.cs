@@ -31,7 +31,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("Supplier Id={Id} added", supplier.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to add Supplier {Name}", supplier.Name);
                 throw new InvalidOperationException("Не удалось добавить поставщика", ex);
@@ -56,7 +56,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("Supplier Id={Id} updated", supplier.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to update Supplier Id={Id}", supplier.Id);
                 throw new InvalidOperationException("Не удалось обновить поставщика", ex);
@@ -80,7 +80,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("Supplier Id={Id} deleted", id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Cannot delete Supplier Id={Id}: referenced by batches", id);
                 throw new InvalidOperationException("Нельзя удалить поставщика: у него есть партии", ex);

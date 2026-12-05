@@ -27,10 +27,10 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("Category Id={Id} added", category.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to add Category {Name}", category.Name);
-                throw new InvalidOperationException("Не удалось добавить категорию", ex);
+                throw new InvalidOperationException($"Не удалось добавить категорию: {ex.Message}", ex);
             }
         }
         public void Update(Category category)
@@ -51,7 +51,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("Category Id={Id} updated", category.Id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Failed to update Category Id={Id}", category.Id);
                 throw new InvalidOperationException("Не удалось обновить категорию", ex);
@@ -75,7 +75,7 @@ namespace otp_lab_25
                 _ctx.SaveChanges();
                 _log.LogInformation("Category Id={Id} deleted", id);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex)
             {
                 _log.LogError(ex, "Cannot delete Category Id={Id}: referenced by products", id);
                 throw new InvalidOperationException("Нельзя удалить категорию: в ней есть товары", ex);

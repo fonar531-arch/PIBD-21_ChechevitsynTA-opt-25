@@ -25,7 +25,7 @@ namespace otp_lab_25
 
         private void SaleAddForm_Load(object sender, EventArgs e)
         {
-            _currentSale = Sale.Create(dtpSaleDate.Value);
+            _currentSale = Sale.Create(dtpSaleDate.Value.ToUniversalTime());
             LoadAvailableBatches();
         }
 
@@ -61,7 +61,7 @@ namespace otp_lab_25
                 if (requestedQty > availableQty)
                     throw new Exception($"В партии осталось только {availableQty} шт.");
 
-                _currentSale.AddItem(0, batchId, requestedQty, price);
+                _currentSale.AddItem(batchId, batchId, requestedQty, price);
                 RefreshCart();
             }
             catch (Exception ex)

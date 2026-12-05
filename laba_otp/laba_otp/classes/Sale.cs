@@ -25,7 +25,7 @@ namespace otp_lab_25
         }
         public void AddItem(int saleId, int productBatchId, int quantity, decimal price)
         {
-            var item = SaleItem.Create(saleId, productBatchId, quantity, price);
+            var item = SaleItem.Create(productBatchId, quantity, price);
             Items.Add(item);
         }
         public decimal GetTotalAmount()
